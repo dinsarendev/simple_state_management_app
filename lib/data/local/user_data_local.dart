@@ -14,11 +14,16 @@ class UserDataLocal {
   }
 
   static saveRefreshAccess(String refresh) {
-    storage.write(accessToken, refresh);
+    storage.write(refreshToken, refresh);
   }
 
   static String getRefreshToken() {
     return storage.read(refreshToken);
+  }
+
+  static removeToken(){
+    storage.remove(accessToken);
+    storage.remove(refreshToken);
   }
 
 }
